@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login System</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#f2f2f2;
+text-align:center;
+}
+
+.container{
+background:white;
+width:300px;
+margin:100px auto;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 10px gray;
+}
+
+input{
+width:90%;
+padding:8px;
+margin:10px;
+}
+
+button{
+padding:10px 20px;
+background:green;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+button:hover{
+background:darkgreen;
+}
+
+.hidden{
+display:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN PAGE -->
+<div class="container" id="loginPage">
+<h2>Login</h2>
+
+<input type="text" id="loginUser" placeholder="Username"><br>
+<input type="password" id="loginPass" placeholder="Password"><br>
+
+<button onclick="login()">Login</button>
+
+<p>No account? <a href="#" onclick="showRegister()">Register</a></p>
+</div>
+
+
+<!-- REGISTER PAGE -->
+<div class="container hidden" id="registerPage">
+<h2>Register</h2>
+
+<input type="text" id="regUser" placeholder="Username"><br>
+<input type="password" id="regPass" placeholder="Password"><br>
+
+<button onclick="register()">Register</button>
+
+<p>Already have account? <a href="#" onclick="showLogin()">Login</a></p>
+</div>
+
+
+<!-- DASHBOARD -->
+<div class="container hidden" id="dashboard">
+<h2 id="welcomeMsg"></h2>
+<p>You are successfully logged in 🎉</p>
+
+<button onclick="logout()">Logout</button>
+</div>
+
+
+<script>
+
+function showRegister(){
+document.getElementById("loginPage").classList.add("hidden");
+document.getElementById("registerPage").classList.remove("hidden");
+}
+
+function showLogin(){
+document.getElementById("registerPage").classList.add("hidden");
+document.getElementById("loginPage").classList.remove("hidden");
+}
+
+function register(){
+
+let username=document.getElementById("regUser").value.trim();
+let password=document.getElementById("regPass").value.trim();
+
+if(username==="" || password===""){
+alert("Please fill all fields");
+return;
+}
+
+localStorage.setItem("username",username);
+localStorage.setItem("password",password);
+
+alert("Registration Successful!");
+
+showLogin();
+}
+
+function login(){
+
+let username=document.getElementById("loginUser").value.trim();
+let password=document.getElementById("loginPass").value.trim();
+
+let storedUser=localStorage.getItem("username");
+let storedPass=localStorage.getItem("password");
+
+if(username===storedUser && password===storedPass){
+
+document.getElementById("loginPage").classList.add("hidden");
+document.getElementById("dashboard").classList.remove("hidden");
+
+document.getElementById("welcomeMsg").innerText="Welcome, "+storedUser+" 👋";
+
+}
+else{
+alert("Invalid username or password");
+}
+
+}
+
+function logout(){
+
+document.getElementById("dashboard").classList.add("hidden");
+document.getElementById("loginPage").classList.remove("hidden");
+
+}
+
+</script>
+
+</body>
+</html>
